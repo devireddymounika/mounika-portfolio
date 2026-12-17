@@ -4,7 +4,7 @@
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:312e81,50:6d28d9,100:0891b2&height=210&section=header&text=Mounika%20Devireddy&fontSize=44&fontColor=ffffff&fontAlignY=38&desc=Web%20GIS%20%E2%80%A2%20Full-Stack%20AI%20%E2%80%A2%20Mobile%20Engineer&descAlignY=60&descSize=17&animation=fadeIn" width="100%" alt="Mounika Devireddy Banner" />
 
 <!-- ==================== THEME-ADAPTIVE TYPING SUBTITLE ==================== -->
-<a href="https://devireddymounika.github.io/">
+<a href="https://mounika-portfolio-sable.vercel.app/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=600&size=20&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&width=720&lines=Building+AI+Solutions+for+Real-World+Impact;Nationwide+Web+GIS+%26+Spatial+Data+Architect;Creator+of+RAISE+on+Google+Play+Store;Full-Stack+Microservices+%26+Edge+Vision" />
     <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=600&size=20&duration=3000&pause=1000&color=4F46E5&center=true&vCenter=true&width=720&lines=Building+AI+Solutions+for+Real-World+Impact;Nationwide+Web+GIS+%26+Spatial+Data+Architect;Creator+of+RAISE+on+Google+Play+Store;Full-Stack+Microservices+%26+Edge+Vision" />
@@ -16,8 +16,8 @@
 
 <!-- ==================== UNIFIED ACTION BAR ==================== -->
 <p align="center">
-  <a href="https://devireddymounika.github.io/">
-    <img src="https://img.shields.io/badge/Portfolio-devireddymounika.github.io-4F46E5?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" />
+  <a href="https://mounika-portfolio-sable.vercel.app/">
+    <img src="https://img.shields.io/badge/Portfolio-mounika--portfolio--sable.vercel.app-4F46E5?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" />
   </a>
   <a href="https://www.linkedin.com/in/mounika-devireddy-9a57851b3/">
     <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge" alt="LinkedIn" />
@@ -37,7 +37,7 @@
 * 🔭 **Currently engineering** production Web GIS portals & Edge AI systems at **ICAR-IIRR** *(5+ years experience across ICAR-IIRR & ICAR-CRIDA)*
 * 📱 **Published author of [RAISE](https://play.google.com/store/apps/details?id=com.iirr.raise&hl=en_IN)** on Google Play Store — *32-class PyTorch & offline TFLite crop diagnosis*
 * 🗺️ **Specializing in** spatial systems (*OpenLayers, GeoServer, PostGIS*), computer vision, and full-stack microservices
-* 🌐 **Explore my 3D Office Portfolio:** [devireddymounika.github.io](https://devireddymounika.github.io/)
+* 🌐 **Explore my 3D Office Portfolio:** [mounika-portfolio-sable.vercel.app](https://mounika-portfolio-sable.vercel.app/)
 
 ```ts
 const mounikaDevireddy = {
@@ -77,7 +77,7 @@ const mounikaDevireddy = {
 
 ---
 
-#### 🌌 [Interactive 3D Developer Workspace Portfolio](https://devireddymounika.github.io/) &nbsp; [![Live 3D](https://img.shields.io/badge/Three.js-Live_Demo-0891B2?style=flat-square&logo=three.js&logoColor=white)](https://devireddymounika.github.io/)
+#### 🌌 [Interactive 3D Developer Workspace Portfolio](https://mounika-portfolio-sable.vercel.app/) &nbsp; [![Live 3D](https://img.shields.io/badge/Three.js-Live_Demo-0891B2?style=flat-square&logo=three.js&logoColor=white)](https://mounika-portfolio-sable.vercel.app/) &nbsp; [![GitHub](https://img.shields.io/badge/GitHub-Source_Code-4F46E5?style=flat-square&logo=github&logoColor=white)](https://github.com/devireddymounika/mounika-portfolio)
 > Photorealistic 3D isometric developer room crafted with React Three Fiber and GSAP camera orbit choreography. Features interactive triple monitors, PBR shaders, day/night room lighting, and dual-mode CV viewer.  
 > `React 19` `Three.js` `React Three Fiber` `TypeScript` `GSAP` `Tailwind CSS`
 

@@ -157,13 +157,13 @@ export default function ResumeOverlay({ onClose }: ResumeOverlayProps) {
                     <span>devireddymounikareddy9@gmail.com</span>
                   </a>
                   <a
-                    href="https://devireddymounika.github.io/"
+                    href="https://mounika-portfolio-sable.vercel.app/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="chip"
                   >
                     <Globe size={14} className="chip-icon" />
-                    <span>devireddymounika.github.io</span>
+                    <span>mounika-portfolio-sable.vercel.app</span>
                   </a>
                   <a
                     href={PERSONAL_INFO.github}
@@ -567,7 +567,7 @@ export default function ResumeOverlay({ onClose }: ResumeOverlayProps) {
                       <h4>Interactive 3D Web Workspace Portfolio</h4>
                       <div className="proj-links">
                         <a
-                          href="https://devireddymounika.github.io/"
+                          href="https://mounika-portfolio-sable.vercel.app/"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="proj-btn"
@@ -575,7 +575,7 @@ export default function ResumeOverlay({ onClose }: ResumeOverlayProps) {
                           Live Demo ↗
                         </a>
                         <a
-                          href="https://github.com/devireddymounika"
+                          href="https://github.com/devireddymounika/mounika-portfolio"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="proj-btn"
@@ -684,7 +684,7 @@ export default function ResumeOverlay({ onClose }: ResumeOverlayProps) {
                   <div className="doc-contact">
                     Hyderabad, Telangana, India | +91-9010853679 | devireddymounikareddy9@gmail.com
                     <br />
-                    Portfolio: devireddymounika.github.io | GitHub: github.com/devireddymounika | LinkedIn: linkedin.com/in/mounika-devireddy
+                    Portfolio: mounika-portfolio-sable.vercel.app | GitHub: github.com/devireddymounika | LinkedIn: linkedin.com/in/mounika-devireddy
                   </div>
                 </div>
 

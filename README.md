@@ -4,8 +4,8 @@
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:060913,50:0f2247,100:005f73&height=200&section=header&text=Interactive%203D%20Developer%20Portfolio&fontSize=38&fontColor=ffffff&fontAlignY=38&desc=React%2019%20%E2%80%A2%20Three.js%20%E2%80%A2%20React%20Three%20Fiber%20%E2%80%A2%20GSAP&descAlignY=60&descSize=16" width="100%" alt="Header" />
 
 <p align="center">
-  <a href="https://devireddymounika.github.io/">
-    <img src="https://img.shields.io/badge/Live_Demo-devireddymounika.github.io-0284C7?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Demo" />
+  <a href="https://mounika-portfolio-sable.vercel.app/">
+    <img src="https://img.shields.io/badge/Live_Demo-mounika--portfolio--sable.vercel.app-0284C7?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Demo" />
   </a>
   <a href="https://play.google.com/store/apps/details?id=com.iirr.raise&hl=en_IN">
     <img src="https://img.shields.io/badge/RAISE_App-Google_Play-16A34A?style=for-the-badge&logo=googleplay&logoColor=white" alt="Play Store" />
@@ -185,8 +185,8 @@ Hyderabad, Telangana, India
 
 <div align="center">
 
-<a href="https://devireddymounika.github.io/">
-  <img src="https://img.shields.io/badge/Portfolio-devireddymounika.github.io-0284C7?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" />
+<a href="https://mounika-portfolio-sable.vercel.app/">
+  <img src="https://img.shields.io/badge/Portfolio-mounika--portfolio--sable.vercel.app-0284C7?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" />
 </a>
 &nbsp;
 <a href="https://www.linkedin.com/in/mounika-devireddy-9a57851b3/">

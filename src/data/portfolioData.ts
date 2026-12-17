@@ -158,8 +158,8 @@ export const PROJECTS: Project[] = [
     techStack: ["HTML", "CSS", "JavaScript", "Three.js"],
     image: "/assets/hero_room_1.jpg",
     badge: "Interactive 3D Web",
-    liveUrl: "https://devireddymounika.github.io/",
-    githubUrl: "https://github.com/devireddymounika",
+    liveUrl: "https://mounika-portfolio-sable.vercel.app/",
+    githubUrl: "https://github.com/devireddymounika/mounika-portfolio",
     features: [
       "Interactive 3D room navigation with GSAP smooth camera rigs",
       "Realistic lighting, PBR materials, and interactive light switches",
