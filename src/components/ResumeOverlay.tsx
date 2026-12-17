@@ -572,7 +572,7 @@ export default function ResumeOverlay({ onClose }: ResumeOverlayProps) {
                           rel="noopener noreferrer"
                           className="proj-btn"
                         >
-                          Live Demo ↗
+                          Live App ↗
                         </a>
                         <a
                           href="https://github.com/devireddymounika/mounika-portfolio"

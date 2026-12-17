@@ -382,7 +382,23 @@ export default function InnerPortfolio({
                       </div>
 
                       <div className="row-view-action">
-                        {proj.liveUrl ? (
+                        {proj.id === "portfolio-website" ? (
+                          <button
+                            type="button"
+                            className="view-project-link"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              if (onExit) {
+                                onExit();
+                              } else {
+                                window.location.hash = "home";
+                              }
+                            }}
+                          >
+                            <span>View Project</span>
+                            <span className="arrow-up-right">↗</span>
+                          </button>
+                        ) : proj.liveUrl ? (
                           <a
                             href={proj.liveUrl}
                             target="_blank"
