@@ -1,0 +1,11 @@
+Model Information:
+* title:	Shelf
+* source:	https://sketchfab.com/3d-models/shelf-39611e3400264ed1ade12df45898b666
+* author:	Théo Richard (https://sketchfab.com/theorichard)
+
+Model License:
+* license type:	CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)
+* requirements:	Author must be credited. No commercial use.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Shelf" (https://sketchfab.com/3d-models/shelf-39611e3400264ed1ade12df45898b666) by Théo Richard (https://sketchfab.com/theorichard) licensed under CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)

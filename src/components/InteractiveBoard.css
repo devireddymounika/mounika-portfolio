@@ -1,0 +1,423 @@
+/* Full Room Composition Overlays */
+.board-container {
+  position: fixed;
+  top: 0;
+  left: 240px;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  padding: 4rem 3rem 2rem 3rem;
+  box-sizing: border-box;
+}
+
+/* 1. LEFT HERO WALL TYPOGRAPHY (Top-Left & Mid-Left) */
+.hero-wall-section {
+  grid-column: 1 / 2;
+  grid-row: 1 / 3;
+  pointer-events: auto;
+  align-self: center;
+  max-width: 440px;
+  animation: fadeInHeroWall 0.8s ease-out;
+}
+
+@keyframes fadeInHeroWall {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.hero-wall-greeting {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #94a3b8;
+  display: block;
+  margin-bottom: 0.2rem;
+  letter-spacing: 0.05em;
+}
+
+.hero-wall-name {
+  font-size: 3.2rem;
+  font-weight: 900;
+  line-height: 1.05;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5rem 0;
+  text-transform: uppercase;
+}
+
+.hero-wall-green {
+  color: #20d6ae;
+  text-shadow: 0 0 25px rgba(32, 214, 174, 0.5);
+}
+
+.hero-wall-role {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  margin: 0 0 1.2rem 0;
+  letter-spacing: 0.02em;
+}
+
+.hero-wall-techs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-bottom: 1.8rem;
+  line-height: 1.6;
+}
+
+.hero-wall-techs .divider {
+  color: rgba(32, 214, 174, 0.4);
+}
+
+.hero-wall-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(32, 214, 174, 0.2) 0%, rgba(5, 150, 105, 0.4) 100%);
+  border: 1.5px solid #20d6ae;
+  color: #20d6ae;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0 25px rgba(32, 214, 174, 0.3);
+  transition: all 0.25s ease;
+}
+
+.hero-wall-btn:hover {
+  color: #ffffff;
+  background: linear-gradient(135deg, #20d6ae 0%, #059669 100%);
+  box-shadow: 0 0 35px rgba(32, 214, 174, 0.6);
+  transform: translateY(-2px);
+}
+
+/* 2. CENTER "MY SKILLS" GLASS BOARD */
+.skills-board-section {
+  grid-column: 2 / 3;
+  grid-row: 1 / 3;
+  pointer-events: auto;
+  align-self: center;
+  justify-self: center;
+  width: 380px;
+  background: rgba(11, 19, 21, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(32, 214, 174, 0.25);
+  border-radius: 24px;
+  padding: 1.4rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(32, 214, 174, 0.08);
+  animation: fadeInBoard 0.8s ease-out 0.2s backwards;
+}
+
+@keyframes fadeInBoard {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.board-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 1.2rem;
+  cursor: pointer;
+}
+
+.board-icon {
+  color: #20d6ae;
+}
+
+.click-hint {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #94a3b8;
+  margin-left: auto;
+}
+
+.skills-nodes-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0;
+}
+
+.center-glowing-core {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(32, 214, 174, 0.8) 0%, rgba(32, 214, 174, 0) 70%);
+  filter: blur(10px);
+  animation: pulseCore 3s infinite ease-in-out;
+}
+
+@keyframes pulseCore {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.4); opacity: 0.9; }
+}
+
+.skills-hex-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  width: 100%;
+  z-index: 2;
+}
+
+.skill-node-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 14px;
+  background: rgba(15, 29, 32, 0.8);
+  border: 1px solid rgba(32, 214, 174, 0.2);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.skill-node-badge:hover,
+.skill-node-badge.active {
+  background: rgba(32, 214, 174, 0.15);
+  border-color: var(--skill-color, #20d6ae);
+  box-shadow: 0 0 20px var(--skill-color, rgba(32, 214, 174, 0.4));
+  transform: translateY(-2px) scale(1.03);
+}
+
+.skill-node-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.skill-node-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* 3. TOP RIGHT "FEATURED PROJECTS" GLASS BOARD */
+.projects-board-section {
+  grid-column: 3 / 4;
+  grid-row: 1 / 3;
+  pointer-events: auto;
+  align-self: flex-start;
+  justify-self: flex-end;
+  width: 340px;
+  margin-top: 1rem;
+  background: rgba(11, 19, 21, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(32, 214, 174, 0.25);
+  border-radius: 20px;
+  padding: 1.25rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  animation: fadeInBoard 0.8s ease-out 0.3s backwards;
+}
+
+.projects-board-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.project-board-item {
+  background: rgba(15, 29, 32, 0.7);
+  border: 1px solid rgba(32, 214, 174, 0.15);
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.project-board-item:hover {
+  background: rgba(32, 214, 174, 0.12);
+  border-color: rgba(32, 214, 174, 0.4);
+  transform: translateX(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.project-board-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.project-board-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #20d6ae;
+  margin: 0;
+}
+
+.project-board-sub {
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+.project-board-tags {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.project-board-tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+}
+
+.project-board-link {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #20d6ae;
+}
+
+/* 4. BOTTOM LEFT SMART AGRICULTURE HOTSPOT */
+.terrarium-hotspot {
+  grid-column: 1 / 2;
+  grid-row: 3 / 4;
+  pointer-events: auto;
+  align-self: flex-end;
+  justify-self: flex-start;
+  margin-bottom: 2rem;
+  cursor: pointer;
+}
+
+.terrarium-badge {
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  background: rgba(11, 19, 21, 0.8);
+  border: 1px solid #20d6ae;
+  box-shadow: 0 0 20px rgba(32, 214, 174, 0.4);
+  transition: transform 0.25s ease;
+}
+
+.terrarium-badge:hover {
+  transform: scale(1.05);
+}
+
+.terrarium-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #20d6ae;
+}
+
+.terrarium-sub {
+  font-size: 0.72rem;
+  color: #ffffff;
+}
+
+/* 5. BOTTOM RIGHT ROBOT HOTSPOT */
+.robot-hotspot {
+  grid-column: 3 / 4;
+  grid-row: 3 / 4;
+  pointer-events: auto;
+  align-self: flex-end;
+  justify-self: flex-end;
+  margin-bottom: 2rem;
+  cursor: pointer;
+}
+
+.robot-sign-card {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: 14px;
+  background: rgba(11, 19, 21, 0.8);
+  border: 1px solid #20d6ae;
+  box-shadow: 0 0 20px rgba(32, 214, 174, 0.4);
+  transition: transform 0.25s ease;
+}
+
+.robot-sign-card:hover {
+  transform: scale(1.05);
+}
+
+.robot-sign-text {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.robot-heart-icon {
+  color: #20d6ae;
+  animation: pulseHeart 1.5s infinite ease-in-out;
+}
+
+@keyframes pulseHeart {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
+/* 6. SCROLL PROMPT */
+.bottom-scroll-prompt {
+  grid-column: 2 / 3;
+  grid-row: 3 / 4;
+  pointer-events: auto;
+  align-self: flex-end;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+  color: #94a3b8;
+  margin-bottom: 1rem;
+  transition: color 0.2s ease;
+}
+
+.bottom-scroll-prompt:hover {
+  color: #20d6ae;
+}
+
+.scroll-mouse-pill {
+  width: 20px;
+  height: 32px;
+  border: 2px solid currentColor;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  padding-top: 5px;
+}
+
+.scroll-wheel-dot {
+  width: 4px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 2px;
+  animation: scrollWheel 1.5s infinite ease-in-out;
+}
+
+.scroll-prompt-text {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.scroll-prompt-arrow {
+  animation: bounceArrow 1.5s infinite ease-in-out;
+}

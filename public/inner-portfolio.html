@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mounika Devireddy - Full Stack & Mobile AI Engineer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: linear-gradient(135deg, #060913 0%, #0c1222 50%, #060a16 100%);
+      color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 0;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.25);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(56, 189, 248, 0.5);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #6366f1);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+    }
+
+    .brand-info h1 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .brand-info span {
+      font-size: 11.5px;
+      color: #38bdf8;
+      font-weight: 500;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      padding: 6px 14px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: #94a3b8;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      color: #fff;
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-btn {
+      padding: 6px 14px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.4);
+    }
+
+    /* Container */
+    .main-wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 28px 24px;
+    }
+
+    /* Split Grid for Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 44% 56%;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .col-header {
+      margin-bottom: 20px;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .col-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .col-desc {
+      font-size: 14px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    .project-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .project-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 16px 18px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: transparent;
+      transition: background 0.2s ease;
+    }
+
+    .project-card:hover, .project-card.active {
+      background: rgba(22, 34, 58, 0.85);
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateX(6px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35), 0 0 15px rgba(56, 189, 248, 0.15);
+    }
+
+    .project-card:hover::before, .project-card.active::before {
+      background: linear-gradient(180deg, #38bdf8, #818cf8);
+    }
+
+    .card-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .card-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag-chip {
+      font-size: 11px;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .card-arrow {
+      color: #64748b;
+      font-size: 18px;
+      margin-left: 12px;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .project-card:hover .card-arrow, .project-card.active .card-arrow {
+      color: #38bdf8;
+      transform: translateX(4px);
+    }
+
+    /* Preview Column */
+    .preview-box {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 25px rgba(56, 189, 248, 0.1);
+      position: sticky;
+      top: 90px;
+    }
+
+    .preview-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      background: #020617;
+      overflow: hidden;
+    }
+
+    .preview-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.3s ease, transform 0.4s ease;
+    }
+
+    .preview-overlay {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    .preview-details {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .p-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .p-sub {
+      font-size: 13.5px;
+      color: #38bdf8;
+      font-weight: 600;
+    }
+
+    .p-desc {
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    .p-features {
+      background: rgba(2, 6, 23, 0.4);
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .feat-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .feat-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    .feat-list li::before {
+      content: "• ";
+      color: #38bdf8;
+      font-weight: bold;
+    }
+
+    .p-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tech-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    .p-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .btn-act-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(2, 132, 199, 0.4);
+    }
+
+    .btn-act-code {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: rgba(30, 41, 59, 0.8);
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .preview-box {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="avatar">MD</div>
+      <div class="brand-info">
+        <h1>MOUNIKA DEVIREDDY</h1>
+        <span>Full Stack & Mobile AI Engineer</span>
+      </div>
+    </div>
+    <nav>
+      <a href="#projects" class="nav-btn active">Projects</a>
+      <a href="/resume/Devireddy_Mounika_Reddy_Professional_Resume_Updated.docx" class="pill-btn">Resume</a>
+    </nav>
+  </header>
+
+  <div class="main-wrap">
+    <div class="projects-grid">
+      <!-- Left Column: Project Rows -->
+      <div class="projects-col">
+        <div class="col-header">
+          <span class="badge-pill">FEATURED WORK</span>
+          <h2 class="col-title">Projects</h2>
+          <p class="col-desc">Hover over any project below to inspect its architecture, screenshots and live deployment.</p>
+        </div>
+
+        <ul class="project-list" id="projectList">
+          <!-- Populated by JS -->
+        </ul>
+      </div>
+
+      <!-- Right Column: Live Hover Preview -->
+      <div class="preview-col">
+        <div class="preview-box" id="previewBox">
+          <div class="preview-img-wrap">
+            <img id="previewImg" src="/assets/projects/raise-iirr.jpg" alt="Project Preview" class="preview-img" />
+            <div class="preview-overlay">
+              <span class="dot-live"></span>
+              <span id="previewBadge">Play Store Live App</span>
+            </div>
+          </div>
+          <div class="preview-details">
+            <h3 class="p-title" id="previewTitle">RAISE – Rice AI Stress Evaluator</h3>
+            <p class="p-sub" id="previewSub">AI-powered mobile app to detect rice crop stress using image classification</p>
+            <p class="p-desc" id="previewDesc">Developed an AI-powered, Human-in-the-Loop crop diagnostic platform in collaboration with ICAR-Indian Institute of Rice Research (IIRR). The system pairs a 32-class PyTorch EfficientNetV2 deep learning model with an edge-cloud architecture.</p>
+            
+            <div class="p-features">
+              <div class="feat-title">Key Engineering Highlights:</div>
+              <ul class="feat-list" id="previewFeatures">
+                <li>Developed in collaboration with ICAR-Indian Institute of Rice Research (IIRR)</li>
+                <li>32-class PyTorch EfficientNetV2 deep learning model with edge-cloud architecture</li>
+                <li>On-device offline quantized TFLite inference & real-time tele-consultation</li>
+              </ul>
+            </div>
+
+            <div class="p-tech" id="previewTech">
+              <span class="tech-pill">Flutter</span>
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">TensorFlow</span>
+              <span class="tech-pill">Spring Boot</span>
+            </div>
+
+            <div class="p-actions" id="previewActions">
+              <a href="https://play.google.com/store/apps/details?id=com.iirr.raise&hl=en_IN" target="_blank" class="btn-act-live" id="btnLive">Open Live App ↗</a>
+              <a href="https://github.com/devireddymounika" target="_blank" class="btn-act-code" id="btnCode">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const projects = [
+      {
+        id: "raise-ai",
+        title: "RAISE – Rice AI Stress Evaluator",
+        subtitle: "AI-powered mobile app to detect rice crop stress using image classification and provide actionable insights.",
+        desc: "Developed an AI-powered, Human-in-the-Loop crop diagnostic platform in collaboration with ICAR-Indian Institute of Rice Research (IIRR). The system pairs a 32-class PyTorch EfficientNetV2 deep learning model with an edge-cloud architecture (Flutter + Spring Boot + FastAPI). Features on-device offline quantized TFLite inference and real-time scientist-farmer tele-consultation.",
+        image: "/assets/projects/raise-iirr.jpg",
+        badge: "Play Store Live App",
+        liveUrl: "https://play.google.com/store/apps/details?id=com.iirr.raise&hl=en_IN",
+        githubUrl: "https://github.com/devireddymounika",
+        tech: ["Flutter", "Python", "TensorFlow", "Spring Boot", "TFLite"],
+        features: [
+          "Developed in collaboration with ICAR-Indian Institute of Rice Research (IIRR)",
+          "32-class PyTorch EfficientNetV2 deep learning model with edge-cloud architecture",
+          "On-device offline quantized TFLite inference & real-time scientist-farmer tele-consultation",
+          "Automated continuous retraining loop protecting smallholder farmers from crop loss"
+        ]
+      },
+      {
+        id: "geo-rice",
+        title: "IIRR Geo-Rice Dashboard",
+        subtitle: "Interactive agricultural GIS decision-support portal mapping multi-decadal rice datasets across India.",
+        desc: "Interactive Agricultural Geospatial Information System (GIS) and decision-support web application for ICAR-IIRR. Visualizes, queries, analyzes, and maps multi-decadal agricultural datasets across India over real-world spatial coordinates.",
+        image: "/assets/projects/geo-rice.jpg",
+        badge: "GIS & Analytics",
+        liveUrl: "http://iirr-grid.in/",
+        githubUrl: "https://github.com/devireddymounika",
+        tech: ["React", "GIS", "Python", "PostgreSQL", "Leaflet"],
+        features: [
+          "Multi-decadal agricultural dataset visualization across India",
+          "Real-world spatial coordinate mapping for disease & pest dynamics",
+          "Decision-support analytics for soil characteristics and crop health"
+        ]
+      },
+      {
+        id: "pheno-forecasting",
+        title: "Pheno Forecasting Portal",
+        subtitle: "AI-based rice pest pheno-forecasting portal and meteorological advisory system.",
+        desc: "AI-driven meteorological and pest phenological forecasting platform developed for ICAR-IIRR. Integrates machine learning prediction models, weather APIs, radar precipitation maps, and agro-climatic advisories to forecast crop pest outbreaks.",
+        image: "/assets/projects/rice-pest.jpg",
+        badge: "AI Forecasting Portal",
+        liveUrl: "http://www.iirrricepest.org/",
+        githubUrl: "https://github.com/devireddymounika",
+        tech: ["Python", "Machine Learning", "FastAPI", "React"],
+        features: [
+          "Real-time weather alerts and 15-day extended agro-climate forecasting",
+          "Geolocation-based weather warnings and pest phenological models",
+          "Optimized decision support dashboard for agricultural scientists and farmers"
+        ]
+      },
+      {
+        id: "fintrack",
+        title: "Personal Finance Tracker",
+        subtitle: "Web app to track expenses, manage budgets and visualize spending patterns.",
+        desc: "FinTrack is a full-featured personal finance and budget management application designed to help users track transactions, manage category budgets, monitor milestone savings goals, and analyze financial performance with interactive visual charts.",
+        image: "/assets/projects/fintrack.jpg",
+        badge: "Full Stack Web App",
+        liveUrl: "https://fintrack-xi-dun.vercel.app/",
+        githubUrl: "https://github.com/devireddymounika/fintrack",
+        tech: ["React", "Node.js", "MongoDB", "Express"],
+        features: [
+          "Full-featured personal finance & budget management web application",
+          "Real-time transaction tracking and custom category budget management",
+          "Milestone savings goal monitoring & financial performance analysis"
+        ]
+      },
+      {
+        id: "portfolio-website",
+        title: "Portfolio Website",
+        subtitle: "Interactive 3D portfolio with room navigation and dynamic workspace.",
+        desc: "Interactive 3D developer workspace portfolio built with React, Three.js, React Three Fiber, and Tailwind CSS. Features realistic room modeling, dynamic lighting, interactive 3D light switches, and camera navigation.",
+        image: "/assets/hero_room_1.jpg",
+        badge: "Interactive 3D Web",
+        liveUrl: "https://devireddymounika.github.io/",
+        githubUrl: "https://github.com/devireddymounika",
+        tech: ["HTML", "CSS", "JavaScript", "Three.js"],
+        features: [
+          "Interactive 3D room navigation with GSAP smooth camera rigs",
+          "Realistic lighting, PBR materials, and interactive light switches",
+          "Responsive layout with full tech stack and project showcase"
+        ]
+      }
+    ];
+
+    const listEl = document.getElementById("projectList");
+
+    function renderList() {
+      listEl.innerHTML = projects.map((p, idx) => `
+        <li class="project-card ${idx === 0 ? 'active' : ''}" data-idx="${idx}">
+          <div class="card-content">
+            <div class="card-top">
+              <span class="card-badge">${p.badge}</span>
+              <span class="card-num">0${idx + 1}</span>
+            </div>
+            <h3 class="card-title">${p.title}</h3>
+            <div class="card-tags">
+              ${p.tech.map(t => `<span class="tag-chip">${t}</span>`).join('')}
+            </div>
+          </div>
+          <div class="card-arrow">→</div>
+        </li>
+      `).join('');
+
+      document.querySelectorAll(".project-card").forEach(el => {
+        el.addEventListener("mouseenter", () => {
+          const idx = parseInt(el.getAttribute("data-idx"));
+          updatePreview(idx);
+        });
+        el.addEventListener("click", () => {
+          const idx = parseInt(el.getAttribute("data-idx"));
+          updatePreview(idx);
+        });
+      });
+    }
+
+    function updatePreview(idx) {
+      document.querySelectorAll(".project-card").forEach((el, i) => {
+        el.classList.toggle("active", i === idx);
+      });
+
+      const p = projects[idx];
+      const img = document.getElementById("previewImg");
+      img.style.opacity = "0.4";
+      setTimeout(() => {
+        img.src = p.image;
+        img.style.opacity = "1";
+      }, 120);
+
+      document.getElementById("previewBadge").textContent = p.badge;
+      document.getElementById("previewTitle").textContent = p.title;
+      document.getElementById("previewSub").textContent = p.subtitle;
+      document.getElementById("previewDesc").textContent = p.desc;
+
+      document.getElementById("previewFeatures").innerHTML = p.features.map(f => `<li>${f}</li>`).join('');
+      document.getElementById("previewTech").innerHTML = p.tech.map(t => `<span class="tech-pill">${t}</span>`).join('');
+
+      const btnLive = document.getElementById("btnLive");
+      if (p.liveUrl) {
+        btnLive.href = p.liveUrl;
+        btnLive.style.display = "inline-flex";
+      } else {
+        btnLive.style.display = "none";
+      }
+
+      const btnCode = document.getElementById("btnCode");
+      if (p.githubUrl) {
+        btnCode.href = p.githubUrl;
+        btnCode.style.display = "inline-flex";
+      } else {
+        btnCode.style.display = "none";
+      }
+    }
+
+    renderList();
+  </script>
+</body>
+</html>
